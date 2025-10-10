@@ -6,6 +6,7 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#FFFAFA"
     tools:context=".MainActivity">
     <LinearLayout
         android:layout_width="wrap_content"
@@ -16,11 +17,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Первое предложение:"
+            android:fontFamily="cursive"
             android:textSize="16sp"/>
         <EditText
             android:id="@+id/editText1"
             android:layout_width="240dp"
             android:layout_height="wrap_content"
+            android:fontFamily="cursive"
             android:textSize="16sp"/>
     </LinearLayout>
 
@@ -33,10 +36,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Второе предложение:"
+            android:fontFamily="cursive"
             android:textSize="16sp"/>
         <EditText
             android:id="@+id/editText2"
             android:layout_width="240dp"
+            android:fontFamily="cursive"
             android:layout_height="wrap_content"
             android:textSize="16sp"/>
     </LinearLayout>
@@ -49,11 +54,13 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="cursive"
             android:text="Самое длинное общее слово:"
             android:textSize="16sp"/>
         <TextView
             android:id="@+id/textView"
             android:layout_width="180dp"
+            android:fontFamily="cursive"
             android:layout_height="wrap_content"
             android:textSize="16sp"/>
     </LinearLayout>
