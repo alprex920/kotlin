@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFAFA"
+    tools:context=".MainActivity">
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="250dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Первое предложение:"
+            android:fontFamily="cursive"
+            android:textSize="16sp"/>
+        <EditText
+            android:id="@+id/editText1"
+            android:layout_width="240dp"
+            android:layout_height="48dp"
+            android:hint="Напишите предложение"
+            android:fontFamily="cursive"
+            android:textSize="16sp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="40dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Второе предложение:"
+            android:fontFamily="cursive"
+            android:textSize="16sp"/>
+        <EditText
+            android:id="@+id/editText2"
+            android:layout_width="240dp"
+            android:fontFamily="cursive"
+            android:layout_height="48dp"
+            android:hint="Напишите предложение"
+            android:textSize="16sp"/>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/findButton"
+        android:layout_width="158dp"
+        android:layout_height="88dp"
+        android:layout_marginTop="10dp"
+        android:text="Найти общее слово"
+        android:textSize="16sp"
+        android:backgroundTint="#afafaf"
+        android:textColor="@color/white"/>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="cursive"
+            android:text="Самое длинное общее слово:"
+            android:textSize="16sp"/>
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="180dp"
+            android:fontFamily="cursive"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"/>
+    </LinearLayout>
+
+</LinearLayout>
