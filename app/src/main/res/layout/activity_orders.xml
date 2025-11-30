@@ -60,7 +60,6 @@
             android:src="@drawable/ic_profile_profile"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/imageButton3" />
-
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -17,12 +17,11 @@ class AllProductsActivity : AppCompatActivity() {
 
     private val viewModel
         get() = _viewModel ?: throw IllegalStateException("ViewModel for Products must not be null")
-
     private val adapter
         get() = _adapter ?: throw IllegalStateException("Adapter for Products must not be null")
-
     private val binding
         get() = _binding ?: throw IllegalStateException("Binding for ActivityAllProductsBinding must not be null")
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,65 +30,38 @@ class AllProductsActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(binding.root)
 
-
         _viewModel = ViewModelProvider(this).get(ProductViewModel::class.java)
-
-
         _adapter = ProductAdapter { product ->
-            // Обработка клика по товару
-            println("Клик по товару: ${product.name}")
+            val intent = Intent(this@AllProductsActivity, ProductActivity::class.java)
+            intent.putExtra("EXTRA_PRODUCT_NAME", product.name)
+            startActivity(intent)
         }
-
-
         binding.recyclerView.apply {
             adapter = this@AllProductsActivity.adapter
-
-            // Для сетки (2 колонны)
             layoutManager = GridLayoutManager(this@AllProductsActivity, 2)
-
-            // Или для вертикального списка
-            // layoutManager = LinearLayoutManager(this@MainActivity)
         }
-
 
         viewModel.products.observe(this) { products ->
             adapter.updateProducts(products)
         }
-
-
         viewModel.error.observe(this) { errorMessage ->
             if (!errorMessage.isNullOrEmpty()) {
                 println("Ошибка: $errorMessage")
             }
         }
 
-        // Загружаем товары с сервера
-        viewModel.loadProducts()
-
+        checkCategoryFilter()
         setBtnListeners()
+    }
 
-//        binding.recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-//            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-//                super.onScrolled(recyclerView, dx, dy)
-//                val layoutManager = recyclerView.layoutManager as LinearLayoutManager
-//                val visibleItemCount = layoutManager.childCount
-//                val totalItemCount = layoutManager.itemCount
-//                val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
-//
-//                if (visibleItemCount + firstVisibleItemPosition >= totalItemCount
-//                    && firstVisibleItemPosition >= 0) {
-//                    // Загружаем еще товары
-//                    viewModel.loadMoreProducts()
-//                }
-//            }
-//        })
+    fun checkCategoryFilter(){
+        val category_filter = intent.getStringExtra("EXTRA_KEY_TEXT")
 
-//        with(binding) {
-//            imageButton ..
-//                    imageButton2 .. ..
-//
-//                    imageButton3 ....
-//        }
+        if(category_filter != null) {
+            viewModel.loadProductsByCategory(category_filter)
+        } else {
+            viewModel.loadProducts()
+        }
     }
 
     fun setBtnListeners() {
@@ -108,5 +80,4 @@ class AllProductsActivity : AppCompatActivity() {
             }
         }
     }
-
 }

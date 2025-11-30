@@ -24,12 +24,18 @@
             android:src="@drawable/rounded_frame"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
 
         <ImageView
             android:id="@+id/product_image"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_width="354dp"
+            android:layout_height="395dp"
+            android:layout_marginStart="1dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
 
     </FrameLayout>
 
@@ -89,11 +95,26 @@
         app:layout_constraintTop_toBottomOf="@+id/textView"
         android:textSize="18dp"
         android:fontFamily="@font/manrope_bold"
-        tools:text="Новая весна начинается с J’adore Eau de Toilette. Новая композиция насыщена светом, еще более ярким, чем прежде. Новый цветок в самом знаменитом цветочном букете, который меняет все. Нероли из Валлориса, нежный цветок, один из самых красивых «обитателей» Грасса, стал частью мира J’adore. Сочетание нот Нероли из Валлориса и Эссенции Красного Апельсина создают неповторимый характер J’adore Eau de Toilette, не похожий на все остальные. Эссенции подчеркивают главную ноту Нероли из Валлориса, выбранную за свои уникальные оттенки аромата. Свежая, как ее белые лепестки, теплая, как золотистое солнце Средиземноморья. Насыщенный цветочный аккорд, который добавляет J’adore сияния.
-" />
+        tools:text="Новая весна начинается" />
 
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/to_basket_button"
+        android:layout_width="377dp"
+        android:layout_height="65dp"
+        android:background="@drawable/shape_to_order_button"
+        android:fontFamily="@font/manrope_medium"
+        android:text="В корзину"
+        android:textAllCaps="false"
+        android:layout_marginBottom="13dp"
+        android:textColor="@color/black"
+        android:textSize="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/linearLayout3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <LinearLayout
+        android:id="@+id/linearLayout3"
         android:layout_width="410dp"
         android:layout_height="77dp"
         android:background="@color/navBarColor"
@@ -145,7 +166,6 @@
             android:src="@drawable/ic_profile"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/imageButton3" />
-
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

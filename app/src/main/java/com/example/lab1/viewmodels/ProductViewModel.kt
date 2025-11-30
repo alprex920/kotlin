@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.lab1.models.Product
 import com.example.lab1.dbConnection.RetrofitClient
+import com.example.lab1.models.BasketItem
 import kotlinx.coroutines.launch
 
 class ProductViewModel : ViewModel() {
@@ -28,6 +29,56 @@ class ProductViewModel : ViewModel() {
                 _error.value = null
             } catch (e: Exception) {
                 _error.value = "Ошибка загрузки товаров: ${e.message}"
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+    fun loadProductsByCategory(categoryFilter: String?) {
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val response = RetrofitClient.apiService.getProducts()
+                if (categoryFilter != null) {
+                    _products.value = if (categoryFilter.isNotBlank()) {
+                        response.filter { it.category == categoryFilter }
+                    } else {
+                        response
+                    }
+                }
+                _error.value = null
+            } catch (e: Exception) {
+                _error.value = "Ошибка загрузки товаров: ${e.message}"
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun loadProductByName(name: String) {
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val response = RetrofitClient.apiService.getProductByName("eq." + name)
+                _products.value = response
+                _error.value = null
+            } catch (e: Exception) {
+                _error.value = "Ошибка загрузки товара: ${e.message}"
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun addProductToBasket(itemId: Int?, quantity: Int = 1) {
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val basketItem = BasketItem(basket_id = 1, item_id = itemId, quantity = 1)
+                RetrofitClient.apiService.addItemToBasket(basketItem)
+                _error.value = null
+            } catch (e: Exception) {
+                _error.value = "Ошибка добавления в корзину: ${e.message}"
             } finally {
                 _isLoading.value = false
             }

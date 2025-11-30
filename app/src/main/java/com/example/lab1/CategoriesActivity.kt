@@ -16,13 +16,10 @@ class CategoriesActivity : AppCompatActivity() {
 
     private val viewModel
         get() = _viewModel ?: throw IllegalStateException("ViewModel for Categories must not be null")
-
     private val adapter
         get() = _adapter ?: throw IllegalStateException("Adapter for Categories must not be null")
-
     private val binding
         get() = _binding ?: throw IllegalStateException("Binding for ActivityCategoriesBinding must not be null")
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,7 +32,6 @@ class CategoriesActivity : AppCompatActivity() {
 
         setBtnListeners()
     }
-
 
     fun setBtnListeners()   {
         with(binding) {
@@ -53,38 +49,47 @@ class CategoriesActivity : AppCompatActivity() {
             }
             categoryButton.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Парфюмерия")
                 startActivity(intent)
             }
             categoryButton2.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Макияж")
                 startActivity(intent)
             }
             categoryButton3.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Уход")
                 startActivity(intent)
             }
             categoryButton4.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Для волос")
                 startActivity(intent)
             }
             categoryButton5.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Мужчинам")
                 startActivity(intent)
             }
             categoryButton6.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Детям")
                 startActivity(intent)
             }
             categoryButton7.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Аксессуары")
                 startActivity(intent)
             }
             categoryButton8.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Здоровая красота")
                 startActivity(intent)
             }
             categoryButton9.setOnClickListener {
                 val intent = Intent(this@CategoriesActivity, AllProductsActivity::class.java)
+                intent.putExtra("EXTRA_KEY_TEXT", "Для дома")
                 startActivity(intent)
             }
         }

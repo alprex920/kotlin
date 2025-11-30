@@ -16,10 +16,8 @@ class ProfileActivity : AppCompatActivity() {
 
     private val viewModel
         get() = _viewModel ?: throw IllegalStateException("ViewModel for Profile must not be null")
-
     private val adapter
         get() = _adapter ?: throw IllegalStateException("Adapter for Profile must not be null")
-
     private val binding
         get() = _binding ?: throw IllegalStateException("Binding for ActivityProfileBinding must not be null")
 
@@ -30,9 +28,7 @@ class ProfileActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(binding.root)
 
-
         _viewModel = ViewModelProvider(this).get(ProductViewModel::class.java)
-
 
         setBtnListeners()
     }
@@ -61,5 +57,4 @@ class ProfileActivity : AppCompatActivity() {
             }
         }
     }
-
 }
