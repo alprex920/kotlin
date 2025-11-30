@@ -1,19 +1,16 @@
 package com.example.lab1
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.lab1.databinding.ActivityAllProductsBinding
 import com.example.lab1.viewmodels.ProductViewModel
 import com.example.lab1.adapters.ProductAdapter
 
-class MainActivity : AppCompatActivity() {
-
-
+class AllProductsActivity : AppCompatActivity() {
     private var _viewModel: ProductViewModel? = null
     private var _adapter: ProductAdapter? = null
     private var _binding: ActivityAllProductsBinding? = null
@@ -34,32 +31,32 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(binding.root)
 
-        // Инициализируем ViewModel
+
         _viewModel = ViewModelProvider(this).get(ProductViewModel::class.java)
 
-        // Инициализируем адаптер
+
         _adapter = ProductAdapter { product ->
             // Обработка клика по товару
             println("Клик по товару: ${product.name}")
         }
 
-        // Настраиваем RecyclerView
+
         binding.recyclerView.apply {
-            adapter = this@MainActivity.adapter
+            adapter = this@AllProductsActivity.adapter
 
             // Для сетки (2 колонны)
-            layoutManager = GridLayoutManager(this@MainActivity, 2)
+            layoutManager = GridLayoutManager(this@AllProductsActivity, 2)
 
             // Или для вертикального списка
             // layoutManager = LinearLayoutManager(this@MainActivity)
         }
 
-        // Наблюдаем за изменениями товаров
+
         viewModel.products.observe(this) { products ->
             adapter.updateProducts(products)
         }
 
-        // Наблюдаем за ошибками
+
         viewModel.error.observe(this) { errorMessage ->
             if (!errorMessage.isNullOrEmpty()) {
                 println("Ошибка: $errorMessage")
@@ -68,6 +65,8 @@ class MainActivity : AppCompatActivity() {
 
         // Загружаем товары с сервера
         viewModel.loadProducts()
+
+        setBtnListeners()
 
 //        binding.recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
 //            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
@@ -92,4 +91,22 @@ class MainActivity : AppCompatActivity() {
 //                    imageButton3 ....
 //        }
     }
+
+    fun setBtnListeners() {
+        with(binding) {
+            imageButton2.setOnClickListener {
+                val intent = Intent(this@AllProductsActivity, CategoriesActivity::class.java)
+                startActivity(intent)
+            }
+            imageButton3.setOnClickListener {
+                val intent = Intent(this@AllProductsActivity, BasketActivity::class.java)
+                startActivity(intent)
+            }
+            imageButton4.setOnClickListener {
+                val intent = Intent(this@AllProductsActivity, ProfileActivity::class.java)
+                startActivity(intent)
+            }
+        }
+    }
+
 }

@@ -6,11 +6,11 @@
     android:layout_width="match_parent"
     android:id="@+id/categories"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    tools:context=".AllProductsActivity">
 
 
     <ImageButton
-        android:id="@+id/imageButton5"
+        android:id="@+id/categoryButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
@@ -21,85 +21,86 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageButton
-        android:id="@+id/imageButton6"
+        android:id="@+id/categoryButton2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_category_makeup"
-        app:layout_constraintStart_toStartOf="@+id/imageButton5"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton5" />
+        app:layout_constraintStart_toStartOf="@+id/categoryButton"
+        app:layout_constraintTop_toBottomOf="@+id/categoryButton" />
 
 
     <ImageButton
-        android:id="@+id/imageButton7"
+        android:id="@+id/categoryButton3"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_category_care"
-        app:layout_constraintStart_toStartOf="@+id/imageButton6"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton6" />
+        app:layout_constraintStart_toStartOf="@+id/categoryButton2"
+        app:layout_constraintTop_toBottomOf="@+id/categoryButton2" />
 
     <ImageButton
-        android:id="@+id/imageButton8"
+        android:id="@+id/categoryButton4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_category_for_hair"
-        app:layout_constraintStart_toStartOf="@+id/imageButton7"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton7" />
+        app:layout_constraintStart_toStartOf="@+id/categoryButton3"
+        app:layout_constraintTop_toBottomOf="@+id/categoryButton3" />
 
     <ImageButton
-        android:id="@+id/imageButton9"
+        android:id="@+id/categoryButton5"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_category_for_man"
-        app:layout_constraintStart_toStartOf="@+id/imageButton8"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton8" />
+        app:layout_constraintStart_toStartOf="@+id/categoryButton4"
+        app:layout_constraintTop_toBottomOf="@+id/categoryButton4" />
 
     <ImageButton
-        android:id="@+id/imageButton10"
+        android:id="@+id/categoryButton6"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_category_for_kids"
-        app:layout_constraintStart_toStartOf="@+id/imageButton9"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton9" />
+        app:layout_constraintStart_toStartOf="@+id/categoryButton5"
+        app:layout_constraintTop_toBottomOf="@+id/categoryButton5" />
 
     <ImageButton
-        android:id="@+id/imageButton11"
+        android:id="@+id/categoryButton7"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_category_accessories"
-        app:layout_constraintStart_toStartOf="@+id/imageButton10"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton10" />
+        app:layout_constraintStart_toStartOf="@+id/categoryButton6"
+        app:layout_constraintTop_toBottomOf="@+id/categoryButton6" />
 
     <ImageButton
-        android:id="@+id/imageButton12"
+        android:id="@+id/categoryButton8"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_healthy_beauty"
-        app:layout_constraintStart_toStartOf="@+id/imageButton11"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton11" />
+        app:layout_constraintStart_toStartOf="@+id/categoryButton7"
+        app:layout_constraintTop_toBottomOf="@+id/categoryButton7" />
 
 
     <ImageButton
+        android:id="@+id/categoryButton9"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_category_for_home"
-        app:layout_constraintStart_toStartOf="@+id/imageButton12"
-        app:layout_constraintTop_toBottomOf="@+id/imageButton12" />
+        app:layout_constraintStart_toStartOf="@+id/categoryButton8"
+        app:layout_constraintTop_toBottomOf="@+id/categoryButton8" />
 
     <LinearLayout
         android:layout_width="410dp"

@@ -6,14 +6,14 @@
     android:layout_width="match_parent"
     android:id="@+id/basket"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    tools:context=".ProfileActivity">
 
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="25dp"
+        android:layout_marginTop="40dp"
         android:src="@drawable/ic_profile_img"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -43,6 +43,7 @@
         tools:text="uuid: d52a4216-0acc-43d7-ba00-d3ffdeecc59b" />
 
     <ImageButton
+        android:id="@+id/orders_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/orders_button"
