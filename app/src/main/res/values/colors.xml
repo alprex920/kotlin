@@ -3,4 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="navBarColor">#FFF5F5</color>
+    <color name="backgroundColor">#FFA07A</color>
+    <color name="darkThemeButtonsColor">#FA8072</color>
+    <color name="lightThemeButtonsColor">#CA9191</color>
 </resources>

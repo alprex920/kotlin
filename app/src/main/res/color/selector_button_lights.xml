@@ -1,0 +1,4 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:color="#B0CA9191"/>
+    <item android:color="@color/lightThemeButtonsColor"/>  <!-- #CA9191 -->
+</selector>

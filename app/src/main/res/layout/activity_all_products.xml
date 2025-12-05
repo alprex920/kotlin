@@ -12,16 +12,17 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
         android:layout_width="370dp"
-        android:layout_height="650dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="77dp"
         app:layout_constraintBottom_toTopOf="@+id/linearLayout2"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="10dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
         android:id="@+id/linearLayout2"
-        android:layout_width="410dp"
+        android:layout_width="match_parent"
         android:layout_height="77dp"
         android:background="@color/navBarColor"
         android:orientation="horizontal"
@@ -33,7 +34,7 @@
             android:id="@+id/imageButton"
             android:layout_width="76dp"
             android:layout_height="48dp"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="13dp"
             android:layout_marginTop="17dp"
             android:layout_marginBottom="12dp"
             android:src="@drawable/ic_products_products"
