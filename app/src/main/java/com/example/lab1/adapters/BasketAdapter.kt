@@ -4,7 +4,8 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
-import com.example.lab1.databinding.ItemProductBinding
+import com.example.lab1.databinding.ItemBasketBinding
+import android.text.Html
 import com.example.lab1.models.BasketItemWithProduct
 
 class BasketAdapter(
@@ -13,7 +14,7 @@ class BasketAdapter(
 ) : RecyclerView.Adapter<BasketAdapter.BasketViewHolder>() {
 
     inner class BasketViewHolder(
-        private val binding: ItemProductBinding
+        private val binding: ItemBasketBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(basketItem: BasketItemWithProduct) {
@@ -24,7 +25,7 @@ class BasketAdapter(
             }
 
             binding.productBrand.text = basketItem.items?.brand
-            binding.productName.text = basketItem.items?.name
+            binding.productName.text = Html.fromHtml("<u> ${basketItem.items?.name}</u>", Html.FROM_HTML_MODE_COMPACT)
             binding.productPrice.text = "₽${basketItem.items?.price}"
 
             binding.root.setOnClickListener {
@@ -34,7 +35,7 @@ class BasketAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BasketViewHolder {
-        val binding = ItemProductBinding.inflate(
+        val binding = ItemBasketBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
             false

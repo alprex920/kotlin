@@ -8,12 +8,13 @@
     android:layout_height="match_parent"
     tools:context=".AllProductsActivity">
 
+
     <ImageButton
         android:id="@+id/categoryButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="40dp"
         android:background="@drawable/shape_category_buttons"
         android:src="@drawable/ic_category_perfume"
         app:layout_constraintStart_toStartOf="parent"
@@ -102,7 +103,7 @@
         app:layout_constraintTop_toBottomOf="@+id/categoryButton8" />
 
     <LinearLayout
-        android:layout_width="410dp"
+        android:layout_width="match_parent"
         android:layout_height="77dp"
         android:background="@color/navBarColor"
         android:orientation="horizontal"
@@ -114,7 +115,7 @@
             android:id="@+id/imageButton"
             android:layout_width="76dp"
             android:layout_height="48dp"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="13dp"
             android:layout_marginTop="17dp"
             android:layout_marginBottom="12dp"
             android:src="@drawable/ic_products"
